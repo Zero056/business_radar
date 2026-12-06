@@ -19,9 +19,10 @@ from __future__ import annotations
 from datetime import timedelta
 
 import frappe
-from frappe.utils import cint, get_datetime, now_datetime
+from frappe.utils import cint, flt, get_datetime, now_datetime
 
 from business_radar.data_source.scope import system_scope
+from business_radar.monitoring.alerts import persist_outcome
 from business_radar.monitoring.registry import RuleContext, get_rule
 from business_radar.monitoring.run_state import is_active_run
 
@@ -82,8 +83,21 @@ def run_rule(
 				**{row.param_key: row.param_value for row in rule.parameters},
 			},
 			min_samples=max(definition.min_samples, cint(rule.min_samples)),
+			severity_bands=tuple((flt(row.threshold), row.severity) for row in rule.severity_bands)
+			or definition.default_severity_bands,
+			band_direction=definition.band_direction,
 		)
+		frappe.local.br_currency = frappe.get_cached_value("Company", company, "default_currency")
 		outcome = definition.evaluate(context)
+		counts = persist_outcome(
+			rule_code, definition.category, company, outcome, cint(rule.cooldown_hours), now_datetime()
+		)
+		frappe.db.set_value(
+			RUN_DOCTYPE,
+			run.name,
+			{f"alerts_{key}": counts[key] for key in ("created", "updated", "suppressed")},
+			update_modified=False,
+		)
 		finish_run(run.name, "Success", started, records_scanned=outcome.records_scanned)
 		_update_rule_status(rule_code, "Success")
 	except Exception as exc:

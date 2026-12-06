@@ -31,6 +31,8 @@ class RuleContext:
 	scope: Any
 	parameters: Mapping[str, float]
 	min_samples: int
+	severity_bands: tuple = ()
+	band_direction: str = "above"
 
 
 @dataclass
@@ -38,6 +40,7 @@ class RuleOutcome:
 	records_scanned: int = 0
 	findings: list = field(default_factory=list)
 	insufficient_data: bool = False
+	complete: bool = True
 
 
 @dataclass(frozen=True)
@@ -55,6 +58,7 @@ class RuleDefinition:
 	default_parameters: Mapping[str, float] = field(default_factory=dict)
 	default_severity_bands: tuple = ()
 	default_enabled: bool = False
+	band_direction: str = "above"
 
 
 def register_rule(definition: RuleDefinition) -> None:
@@ -88,8 +92,13 @@ def load_builtin_rules() -> None:
 
 
 def get_rule(code: str) -> RuleDefinition | None:
+	"""A built-in rule, or one defined on the Monitoring Rule form."""
 	load_builtin_rules()
-	return _REGISTRY.get(code)
+	if code in _REGISTRY:
+		return _REGISTRY[code]
+	from business_radar.monitoring import custom
+
+	return custom.get_definition(code)
 
 
 def get_registered_rules() -> dict[str, RuleDefinition]:

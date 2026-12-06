@@ -21,6 +21,7 @@ from frappe.model.db_query import DatabaseQuery
 
 from business_radar.constants import BUSINESS_RADAR_ROLES, FINANCIAL_KPI_ROLES
 from business_radar.data_source.scope import get_access_scope
+from business_radar.monitoring.custom import unreadable_rule_codes
 
 ALERT = "Business Radar Alert"
 RECOMMENDATION = "Business Radar Recommendation"
@@ -41,6 +42,8 @@ def _unrestricted_companies(user: str) -> list[str]:
 
 
 def _visible_customers(user: str) -> list[str]:
+	if not frappe.has_permission("Customer", "read", user=user):
+		return []
 	rows = DatabaseQuery("Customer", user=user).execute(fields=["`tabCustomer`.`name`"], limit_page_length=0)
 	return [row[0] if isinstance(row, (list, tuple)) else row.get("name") for row in rows]
 
@@ -65,7 +68,13 @@ def _alert_clause(user: str, alias: str) -> str:
 		customers = _visible_customers(user)
 		if customers:
 			clauses.append(f"{alias}.`affected_customer` IN ({_in_list(customers)})")
-	return "(" + " OR ".join(clauses) + ")" if clauses else "1=0"
+	if not clauses:
+		return "1=0"
+	condition = "(" + " OR ".join(clauses) + ")"
+	hidden = unreadable_rule_codes(user)
+	if hidden:
+		condition = f"({condition} AND ifnull({alias}.`rule_code`, '') NOT IN ({_in_list(hidden)}))"
+	return condition
 
 
 def alert_query_conditions(user: str | None = None, doctype: str | None = None) -> str:
@@ -77,6 +86,8 @@ def alert_has_permission(doc, ptype: str | None = None, user: str | None = None)
 	if user == "Administrator":
 		return None
 	if not _has_radar_role(user):
+		return False
+	if doc.rule_code in unreadable_rule_codes(user):
 		return False
 	if doc.company in _unrestricted_companies(user):
 		return None
