@@ -1,11 +1,11 @@
 {
  "actions": [],
- "allow_rename": 0,
  "autoname": "field:rule_code",
- "creation": "2026-11-03 10:00:00.000000",
+ "creation": "2026-11-03 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "rule_type",
   "rule_code",
   "rule_name",
   "category",
@@ -17,6 +17,15 @@
   "cooldown_hours",
   "lookback_days",
   "min_samples",
+  "section_watch",
+  "document_type",
+  "track_field",
+  "condition",
+  "column_break_watch",
+  "days",
+  "condition_value",
+  "severity",
+  "action_text",
   "section_severity",
   "severity_bands",
   "section_parameters",
@@ -27,12 +36,24 @@
  ],
  "fields": [
   {
+   "fieldname": "rule_type",
+   "fieldtype": "Select",
+   "label": "Rule type",
+   "options": "Built-in\nCustom",
+   "default": "Built-in",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_standard_filter": 1,
+   "description": "Custom: choose a DocType and a condition. Built-in: ready-made analysis."
+  },
+  {
+   "description": "Leave empty for a custom rule; it is filled from the name.",
    "fieldname": "rule_code",
    "fieldtype": "Data",
    "label": "Rule Code",
-   "reqd": 1,
+   "reqd": 0,
    "unique": 1,
-   "description": "Must match a rule registered in the Business Radar code registry. Rules cannot be created from arbitrary expressions."
+   "mandatory_depends_on": "eval:doc.rule_type!=\"Custom\""
   },
   {
    "fieldname": "rule_name",
@@ -57,11 +78,11 @@
    "label": "Enabled"
   },
   {
+   "description": "Leave empty to evaluate the rule for every company the scheduler is allowed to process.",
    "fieldname": "company",
    "fieldtype": "Link",
    "label": "Company",
-   "options": "Company",
-   "description": "Leave empty to evaluate the rule for every company the scheduler is allowed to process."
+   "options": "Company"
   },
   {
    "fieldname": "description",
@@ -82,10 +103,10 @@
   },
   {
    "default": "24",
+   "description": "After an alert is resolved or dismissed, the same finding is not re-raised within this period.",
    "fieldname": "cooldown_hours",
    "fieldtype": "Int",
    "label": "Cooldown (Hours)",
-   "description": "After an alert is resolved or dismissed, the same finding is not re-raised within this period.",
    "reqd": 1
   },
   {
@@ -93,19 +114,78 @@
    "fieldname": "lookback_days",
    "fieldtype": "Int",
    "label": "Lookback (Days)",
-   "reqd": 1
+   "reqd": 1,
+   "depends_on": "eval:doc.rule_type!=\"Custom\""
   },
   {
    "default": "0",
+   "description": "Overrides the rule's built-in minimum data requirement when higher. Zero uses the rule default.",
    "fieldname": "min_samples",
    "fieldtype": "Int",
    "label": "Minimum Samples Override",
-   "description": "Overrides the rule's built-in minimum data requirement when higher. Zero uses the rule default."
+   "depends_on": "eval:doc.rule_type!=\"Custom\""
+  },
+  {
+   "fieldname": "section_watch",
+   "fieldtype": "Section Break",
+   "label": "What to watch",
+   "depends_on": "eval:doc.rule_type==\"Custom\""
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "label": "DocType",
+   "options": "DocType",
+   "mandatory_depends_on": "eval:doc.rule_type==\"Custom\""
+  },
+  {
+   "fieldname": "track_field",
+   "fieldtype": "Select",
+   "label": "Field to track",
+   "mandatory_depends_on": "eval:doc.rule_type==\"Custom\""
+  },
+  {
+   "fieldname": "condition",
+   "fieldtype": "Select",
+   "label": "Raise an alert when it",
+   "options": "\nOlder than days\nDue within days\nIs one of\nIs not one of\nGreater than\nLess than\nEquals\nIs ticked\nIs not ticked\nIs empty\nIs filled",
+   "mandatory_depends_on": "eval:doc.rule_type==\"Custom\""
+  },
+  {
+   "fieldname": "column_break_watch",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "days",
+   "fieldtype": "Int",
+   "label": "Number of days",
+   "depends_on": "eval:[\"Older than days\",\"Due within days\"].includes(doc.condition)"
+  },
+  {
+   "fieldname": "condition_value",
+   "fieldtype": "Small Text",
+   "label": "Value",
+   "description": "For a status list, one value per line.",
+   "depends_on": "eval:[\"Is one of\",\"Is not one of\",\"Greater than\",\"Less than\",\"Equals\"].includes(doc.condition)"
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Critical\nHigh\nMedium\nLow\nInformational",
+   "default": "Medium"
+  },
+  {
+   "fieldname": "action_text",
+   "fieldtype": "Small Text",
+   "label": "What should be done",
+   "description": "One action per line. Shown on each alert."
   },
   {
    "fieldname": "section_severity",
    "fieldtype": "Section Break",
-   "label": "Severity Mapping"
+   "label": "Severity Mapping",
+   "description": "Optional. For day and number conditions: the higher the value, the more severe."
   },
   {
    "fieldname": "severity_bands",
@@ -116,7 +196,8 @@
   {
    "fieldname": "section_parameters",
    "fieldtype": "Section Break",
-   "label": "Thresholds"
+   "label": "Thresholds",
+   "depends_on": "eval:doc.rule_type!=\"Custom\""
   },
   {
    "fieldname": "parameters",
@@ -142,9 +223,8 @@
    "read_only": 1
   }
  ],
- "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-03 10:00:00.000000",
+ "modified": "2026-12-10 13:00:00",
  "modified_by": "Administrator",
  "module": "Business Radar",
  "name": "Business Radar Monitoring Rule",
@@ -168,26 +248,24 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "Business Radar Executive",
-   "share": 0
+   "role": "Business Radar Executive"
   },
   {
    "email": 1,
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "Business Radar Manager",
-   "share": 0
+   "role": "Business Radar Manager"
   },
   {
    "email": 1,
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "Business Radar Analyst",
-   "share": 0
+   "role": "Business Radar Analyst"
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],

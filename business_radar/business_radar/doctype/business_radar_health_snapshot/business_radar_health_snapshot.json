@@ -1,0 +1,155 @@
+{
+ "actions": [],
+ "autoname": "field:snapshot_key",
+ "creation": "2026-11-03 16:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "snapshot_key",
+  "company",
+  "snapshot_date",
+  "score",
+  "score_band",
+  "period_start",
+  "period_end",
+  "previous_period_start",
+  "previous_period_end",
+  "computed_on",
+  "section_factors",
+  "factors",
+  "kpi_values"
+ ],
+ "fields": [
+  {
+   "fieldname": "snapshot_key",
+   "fieldtype": "Data",
+   "label": "Snapshot Key",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "snapshot_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Snapshot Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Health Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "score_band",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Band",
+   "options": "Healthy\nWatch\nAt Risk\nCritical\nNot Available",
+   "read_only": 1
+  },
+  {
+   "fieldname": "period_start",
+   "fieldtype": "Date",
+   "label": "Period Start",
+   "read_only": 1
+  },
+  {
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "label": "Period End",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_period_start",
+   "fieldtype": "Date",
+   "label": "Previous Period Start",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_period_end",
+   "fieldtype": "Date",
+   "label": "Previous Period End",
+   "read_only": 1
+  },
+  {
+   "fieldname": "computed_on",
+   "fieldtype": "Datetime",
+   "label": "Computed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_factors",
+   "fieldtype": "Section Break",
+   "label": "Score Factors"
+  },
+  {
+   "fieldname": "factors",
+   "fieldtype": "Long Text",
+   "label": "Factors (JSON)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kpi_values",
+   "fieldtype": "Long Text",
+   "label": "KPI Values (JSON)",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-03 16:00:00",
+ "modified_by": "Administrator",
+ "module": "Business Radar",
+ "name": "Business Radar Health Snapshot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Radar Administrator"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Radar Executive"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Radar Manager"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Radar Analyst"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "role": "Business Radar Viewer"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "snapshot_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "snapshot_key",
+ "track_changes": 1
+}

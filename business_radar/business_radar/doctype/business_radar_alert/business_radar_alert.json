@@ -1,0 +1,358 @@
+{
+ "actions": [],
+ "autoname": "BRA-.YYYY.-.#####",
+ "creation": "2026-11-03 16:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "alert_title",
+  "fingerprint",
+  "rule",
+  "rule_code",
+  "category",
+  "severity",
+  "status",
+  "company",
+  "evidence_type",
+  "related_doctype",
+  "related_name",
+  "affected_customer",
+  "affected_item",
+  "unit",
+  "detected_value",
+  "expected_value",
+  "deviation",
+  "detected_on",
+  "last_evaluated_on",
+  "cooldown_until",
+  "closed_on",
+  "occurrences",
+  "reopen_count",
+  "section_explain",
+  "explanation",
+  "potential_impact",
+  "recommended_actions",
+  "section_workflow",
+  "assigned_to",
+  "due_date",
+  "resolution",
+  "resolved_by",
+  "resolved_on",
+  "section_evidence",
+  "evidence",
+  "section_feedback",
+  "feedback",
+  "section_snapshot",
+  "data_snapshot"
+ ],
+ "fields": [
+  {
+   "fieldname": "alert_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fingerprint",
+   "fieldtype": "Data",
+   "label": "Fingerprint",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "rule",
+   "fieldtype": "Link",
+   "label": "Monitoring Rule",
+   "options": "Business Radar Monitoring Rule",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "rule_code",
+   "fieldtype": "Data",
+   "label": "Rule Code",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Category",
+   "options": "Financial\nSales\nInventory\nOperations",
+   "read_only": 1
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Severity",
+   "options": "Critical\nHigh\nMedium\nLow\nInformational",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "New",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "New\nAcknowledged\nInvestigating\nAction Required\nWaiting for Approval\nIn Progress\nResolved\nDismissed\nFalse Positive",
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "evidence_type",
+   "fieldtype": "Select",
+   "label": "Evidence Type",
+   "options": "Fact\nStatistical\nHeuristic",
+   "read_only": 1
+  },
+  {
+   "fieldname": "related_doctype",
+   "fieldtype": "Link",
+   "label": "Related DocType",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "related_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Related Document",
+   "options": "related_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "affected_customer",
+   "fieldtype": "Link",
+   "label": "Affected Customer",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "fieldname": "affected_item",
+   "fieldtype": "Link",
+   "label": "Affected Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "detected_value",
+   "fieldtype": "Float",
+   "label": "Detected Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expected_value",
+   "fieldtype": "Float",
+   "label": "Expected Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "deviation",
+   "fieldtype": "Float",
+   "label": "Deviation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "detected_on",
+   "fieldtype": "Datetime",
+   "label": "Detected On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_evaluated_on",
+   "fieldtype": "Datetime",
+   "label": "Last Evaluated On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cooldown_until",
+   "fieldtype": "Datetime",
+   "label": "Cooldown Until",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Closed On",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "occurrences",
+   "fieldtype": "Int",
+   "label": "Times Detected",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "reopen_count",
+   "fieldtype": "Int",
+   "label": "Times Reopened",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_explain",
+   "fieldtype": "Section Break",
+   "label": "What Happened"
+  },
+  {
+   "fieldname": "explanation",
+   "fieldtype": "Small Text",
+   "label": "Explanation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "potential_impact",
+   "fieldtype": "Small Text",
+   "label": "Potential Impact",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recommended_actions",
+   "fieldtype": "Small Text",
+   "label": "Recommended Actions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_workflow",
+   "fieldtype": "Section Break",
+   "label": "Investigation"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "Assigned To",
+   "options": "User",
+   "search_index": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "resolution",
+   "fieldtype": "Small Text",
+   "label": "Resolution"
+  },
+  {
+   "fieldname": "resolved_by",
+   "fieldtype": "Link",
+   "label": "Resolved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolved_on",
+   "fieldtype": "Datetime",
+   "label": "Resolved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_evidence",
+   "fieldtype": "Section Break",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Table",
+   "label": "Evidence",
+   "options": "Business Radar Alert Evidence",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_feedback",
+   "fieldtype": "Section Break",
+   "label": "Feedback"
+  },
+  {
+   "fieldname": "feedback",
+   "fieldtype": "Table",
+   "label": "Feedback",
+   "options": "Business Radar Feedback"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_snapshot",
+   "fieldtype": "Section Break",
+   "label": "Calculation Snapshot"
+  },
+  {
+   "fieldname": "data_snapshot",
+   "fieldtype": "Long Text",
+   "label": "Data Snapshot",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-03 16:00:00",
+ "modified_by": "Administrator",
+ "module": "Business Radar",
+ "name": "Business Radar Alert",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Radar Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Radar Executive"
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Radar Manager",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Business Radar Analyst",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "role": "Business Radar Viewer"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "alert_title,rule_code,company",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "alert_title",
+ "track_changes": 1
+}

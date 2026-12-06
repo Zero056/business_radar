@@ -4,11 +4,19 @@ frappe.ui.form.on("Business Radar Alert", {
 		if (frm.is_new()) {
 			return;
 		}
+		// The investigation panel shows the alert in plain language, and changes go through
+		// the audited buttons. Keep only the due date as an editable form field.
+		const fields = frm.meta.fields;
+		const due = fields.findIndex((df) => df.fieldname === "due_date");
+		const section = fields.slice(0, due).reverse().find((df) => df.fieldtype === "Section Break");
+		fields
+			.filter((df) => df.fieldname !== "due_date" && df !== section)
+			.forEach((df) => frm.set_df_property(df.fieldname, "hidden", 1));
 		load_investigation(frm);
 	},
 });
 
-const CLOSED = ["Resolved", "Dismissed", "False Positive"];
+const BUSINESS_RADAR_CLOSED = ["Resolved", "Dismissed", "False Positive"];
 
 function load_investigation(frm) {
 	business_radar.request(
@@ -49,14 +57,15 @@ function render_investigation(data) {
 		: `<span class="br-muted">${h(__("None"))}</span>`;
 	const feedback = data.feedback.length
 		? data.feedback
-				.map((f) => `<li>${h(__(f.verdict))} · ${h(f.by)} · ${h(f.on)}${f.comment ? " — " + h(f.comment) : ""}</li>`)
+				.map((f) => `<li>${h(__(f.verdict))} · ${h(f.by)} · ${h(business_radar.datetime(f.on))}${f.comment ? " — " + h(f.comment) : ""}</li>`)
 				.join("")
 		: `<span class="br-muted">${h(__("No feedback yet."))}</span>`;
-	const values =
-		data.detected_value === null || data.detected_value === undefined
-			? h(__("Hidden: you do not have access to the source document."))
-			: `${h(business_radar.format_value(data.detected_value, data.unit))} ${h(__("detected"))} · ${h(
-					business_radar.format_value(data.expected_value, data.unit)
+	const values = !data.source_visible
+		? h(__("Hidden: you do not have access to the source document."))
+		: data.detected_value === null || data.detected_value === undefined
+			? "—"
+			: `${h(business_radar.format_value(data.detected_value, data.unit, data.currency))} ${h(__("detected"))} · ${h(
+					business_radar.format_value(data.expected_value, data.unit, data.currency)
 			  )} ${h(__("expected"))}`;
 
 	return `<div class="br-page">
@@ -66,7 +75,7 @@ function render_investigation(data) {
 				${business_radar.badge(__(data.evidence_type))}</div>
 			<p style="margin-top:8px">${h(data.explanation || "")}</p>
 			<table class="br-table">
-				${row(__("When"), h(data.detected_on) + " · " + h(__("last evaluated")) + " " + h(data.last_evaluated_on))}
+				${row(__("When"), h(business_radar.datetime(data.detected_on)) + " · " + h(__("last evaluated")) + " " + h(business_radar.datetime(data.last_evaluated_on)))}
 				${row(__("Times detected"), h(data.occurrences) + (data.reopen_count ? " · " + h(__("reopened {0}×", [data.reopen_count])) : ""))}
 				${row(__("Expected vs detected"), values)}
 				${row(__("Affected customer"), h(data.affected_customer || "—"))}
@@ -75,7 +84,8 @@ function render_investigation(data) {
 				${row(__("Potential impact"), h(data.potential_impact || "—"))}
 				${row(__("Recommended actions"), actions)}
 				${row(__("Assigned to"), h(data.assigned_to || __("Unassigned")))}
-				${row(__("Cooldown until"), h(data.cooldown_until || "—"))}
+				${data.resolution ? row(__("Resolution"), h(data.resolution)) : ""}
+				${row(__("Cooldown until"), h(business_radar.datetime(data.cooldown_until) || "—"))}
 			</table>
 		</div>
 		<div class="br-card">
@@ -119,7 +129,7 @@ function add_actions(frm, data) {
 		}
 	};
 
-	if (!CLOSED.includes(data.status)) {
+	if (!BUSINESS_RADAR_CLOSED.includes(data.status)) {
 		frm.add_custom_button(__("Acknowledge"), () => set("Acknowledged"), group);
 		frm.add_custom_button(__("Start Investigation"), () => set("Investigating"), group);
 		frm.add_custom_button(__("Action Required"), () => set("Action Required"), group);

@@ -1,8 +1,7 @@
 {
  "actions": [],
- "allow_rename": 0,
  "autoname": "BRL-.YYYY.-.#####",
- "creation": "2026-11-03 10:00:00.000000",
+ "creation": "2026-11-03 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -118,7 +117,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-03 10:00:00.000000",
+ "modified": "2026-11-03 10:00:00",
  "modified_by": "Administrator",
  "module": "Business Radar",
  "name": "Business Radar Action Log",
@@ -126,39 +125,23 @@
  "owner": "Administrator",
  "permissions": [
   {
-   "create": 0,
-   "delete": 0,
    "export": 1,
-   "print": 0,
    "read": 1,
    "report": 1,
-   "role": "Business Radar Administrator",
-   "share": 0,
-   "write": 0
+   "role": "Business Radar Administrator"
   },
   {
-   "create": 0,
-   "delete": 0,
-   "export": 0,
-   "print": 0,
    "read": 1,
    "report": 1,
-   "role": "Business Radar Executive",
-   "share": 0,
-   "write": 0
+   "role": "Business Radar Executive"
   },
   {
-   "create": 0,
-   "delete": 0,
-   "export": 0,
-   "print": 0,
    "read": 1,
    "report": 1,
-   "role": "Business Radar Manager",
-   "share": 0,
-   "write": 0
+   "role": "Business Radar Manager"
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "occurred_at",
  "sort_order": "DESC",
  "states": []

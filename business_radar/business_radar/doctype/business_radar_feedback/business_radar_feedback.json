@@ -1,0 +1,54 @@
+{
+ "actions": [],
+ "creation": "2026-11-03 16:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "verdict",
+  "comment",
+  "feedback_by",
+  "feedback_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "verdict",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Verdict",
+   "options": "Correct\nIncorrect\nPartially correct",
+   "reqd": 1
+  },
+  {
+   "fieldname": "comment",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Comment"
+  },
+  {
+   "fieldname": "feedback_by",
+   "fieldtype": "Link",
+   "label": "Feedback By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "feedback_on",
+   "fieldtype": "Datetime",
+   "label": "Feedback On",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-03 16:00:00",
+ "modified_by": "Administrator",
+ "module": "Business Radar",
+ "name": "Business Radar Feedback",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

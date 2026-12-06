@@ -1,8 +1,7 @@
 {
  "actions": [],
- "creation": "2026-11-03 10:00:00.000000",
+ "creation": "2026-11-03 10:00:00",
  "doctype": "DocType",
- "editable_grid": 0,
  "engine": "InnoDB",
  "field_order": [
   "general_section",
@@ -12,7 +11,13 @@
   "column_break_general",
   "stale_run_timeout_minutes",
   "max_run_retries",
-  "retention_days"
+  "retention_days",
+  "database_section",
+  "record_slow_queries",
+  "slow_query_ms",
+  "database_column",
+  "large_table_mb",
+  "growth_alert_percent"
  ],
  "fields": [
   {
@@ -68,12 +73,46 @@
    "fieldtype": "Int",
    "label": "Detection Run Retention (Days)",
    "reqd": 1
+  },
+  {
+   "fieldname": "database_section",
+   "fieldtype": "Section Break",
+   "label": "Database monitoring"
+  },
+  {
+   "fieldname": "record_slow_queries",
+   "fieldtype": "Check",
+   "label": "Record slow queries",
+   "default": "1",
+   "description": "Times queries inside web requests and background jobs. Values are removed before anything is stored."
+  },
+  {
+   "fieldname": "slow_query_ms",
+   "fieldtype": "Int",
+   "label": "Slow query threshold (ms)",
+   "default": "1000"
+  },
+  {
+   "fieldname": "database_column",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "large_table_mb",
+   "fieldtype": "Int",
+   "label": "Large table threshold (MB)",
+   "default": "500"
+  },
+  {
+   "fieldname": "growth_alert_percent",
+   "fieldtype": "Int",
+   "label": "Growth alert over 7 days (%)",
+   "default": "20"
   }
  ],
- "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-11-03 10:00:00.000000",
+ "modified": "2026-12-10 11:30:00",
  "modified_by": "Administrator",
  "module": "Business Radar",
  "name": "Business Radar Settings",
@@ -81,29 +120,22 @@
  "permissions": [
   {
    "create": 1,
-   "delete": 0,
    "email": 1,
-   "export": 0,
    "print": 1,
    "read": 1,
-   "report": 0,
    "role": "Business Radar Administrator",
-   "share": 0,
    "write": 1
   },
   {
    "create": 1,
-   "delete": 0,
    "email": 1,
-   "export": 0,
    "print": 1,
    "read": 1,
-   "report": 0,
    "role": "System Manager",
-   "share": 0,
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

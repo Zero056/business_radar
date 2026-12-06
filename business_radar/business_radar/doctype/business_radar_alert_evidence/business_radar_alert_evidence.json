@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "creation": "2026-11-03 16:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "evidence_order",
+  "fact_label",
+  "fact_value",
+  "source_doctype",
+  "source_name",
+  "source_field",
+  "calculation",
+  "as_of"
+ ],
+ "fields": [
+  {
+   "fieldname": "evidence_order",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Order"
+  },
+  {
+   "fieldname": "fact_label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fact",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fact_value",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Value"
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Link",
+   "label": "Source DocType",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "source_name",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Source Document",
+   "options": "source_doctype"
+  },
+  {
+   "fieldname": "source_field",
+   "fieldtype": "Data",
+   "label": "Source Field"
+  },
+  {
+   "fieldname": "calculation",
+   "fieldtype": "Small Text",
+   "label": "Calculation"
+  },
+  {
+   "fieldname": "as_of",
+   "fieldtype": "Date",
+   "label": "As Of"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-03 16:00:00",
+ "modified_by": "Administrator",
+ "module": "Business Radar",
+ "name": "Business Radar Alert Evidence",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

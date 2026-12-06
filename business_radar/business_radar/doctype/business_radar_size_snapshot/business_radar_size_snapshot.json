@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 11:30:00",
+ "modified": "2026-12-10 11:30:00",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Business Radar",
+ "name": "Business Radar Size Snapshot",
+ "field_order": [
+  "snapshot_key",
+  "ref_doctype",
+  "snapshot_date",
+  "row_count",
+  "data_mb",
+  "index_mb",
+  "total_mb"
+ ],
+ "fields": [
+  {
+   "fieldname": "snapshot_key",
+   "fieldtype": "Data",
+   "label": "Key",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ref_doctype",
+   "fieldtype": "Data",
+   "label": "DocType",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "snapshot_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "row_count",
+   "fieldtype": "Int",
+   "label": "Records",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "data_mb",
+   "fieldtype": "Float",
+   "label": "Data (MB)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "index_mb",
+   "fieldtype": "Float",
+   "label": "Indexes (MB)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_mb",
+   "fieldtype": "Float",
+   "label": "Total (MB)",
+   "in_list_view": 1,
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Business Radar Administrator",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "links": [],
+ "states": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "autoname": "field:snapshot_key",
+ "naming_rule": "By fieldname",
+ "in_create": 1
+}

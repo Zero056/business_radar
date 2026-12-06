@@ -1,8 +1,7 @@
 {
  "actions": [],
- "allow_rename": 0,
  "autoname": "BRR-.YYYY.-.#####",
- "creation": "2026-11-03 10:00:00.000000",
+ "creation": "2026-11-03 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -167,10 +166,10 @@
    "read_only": 1
   },
   {
+   "depends_on": "eval:doc.status=='Failed'",
    "fieldname": "section_error",
    "fieldtype": "Section Break",
-   "label": "Error",
-   "depends_on": "eval:doc.status=='Failed'"
+   "label": "Error"
   },
   {
    "fieldname": "error_message",
@@ -180,7 +179,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-03 10:00:00.000000",
+ "modified": "2026-11-03 10:00:00",
  "modified_by": "Administrator",
  "module": "Business Radar",
  "name": "Business Radar Detection Run",
@@ -188,54 +187,28 @@
  "owner": "Administrator",
  "permissions": [
   {
-   "create": 0,
-   "delete": 0,
-   "email": 0,
    "export": 1,
-   "print": 0,
    "read": 1,
    "report": 1,
-   "role": "Business Radar Administrator",
-   "share": 0,
-   "write": 0
+   "role": "Business Radar Administrator"
   },
   {
-   "create": 0,
-   "delete": 0,
-   "email": 0,
-   "export": 0,
-   "print": 0,
    "read": 1,
    "report": 1,
-   "role": "Business Radar Executive",
-   "share": 0,
-   "write": 0
+   "role": "Business Radar Executive"
   },
   {
-   "create": 0,
-   "delete": 0,
-   "email": 0,
-   "export": 0,
-   "print": 0,
    "read": 1,
    "report": 1,
-   "role": "Business Radar Manager",
-   "share": 0,
-   "write": 0
+   "role": "Business Radar Manager"
   },
   {
-   "create": 0,
-   "delete": 0,
-   "email": 0,
-   "export": 0,
-   "print": 0,
    "read": 1,
    "report": 1,
-   "role": "Business Radar Analyst",
-   "share": 0,
-   "write": 0
+   "role": "Business Radar Analyst"
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
