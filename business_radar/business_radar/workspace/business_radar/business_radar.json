@@ -1,0 +1,99 @@
+{
+ "doctype": "Workspace",
+ "name": "Business Radar",
+ "label": "Business Radar",
+ "title": "Business Radar",
+ "module": "Business Radar",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "organization",
+ "indicator_color": "blue",
+ "sequence_id": 30,
+ "parent_page": "",
+ "for_user": "",
+ "content": "[{\"id\": \"brh\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Business Radar</span>\", \"col\": 12}}, {\"id\": \"brguide\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Guide\", \"col\": 4}}, {\"id\": \"br0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Radar Overview\", \"col\": 4}}, {\"id\": \"br1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Alert Center\", \"col\": 4}}, {\"id\": \"br2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Monitoring\", \"col\": 4}}, {\"id\": \"brdb\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Database\", \"col\": 4}}, {\"id\": \"br3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rules\", \"col\": 4}}, {\"id\": \"br4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Settings\", \"col\": 4}}, {\"id\": \"brsp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"brth\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Database tracking</span>\", \"col\": 12}}, {\"id\": \"brt0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tracked DocTypes\", \"col\": 4}}, {\"id\": \"brt1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Database Issues\", \"col\": 4}}, {\"id\": \"brt2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Size History\", \"col\": 4}}]",
+ "links": [],
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "shortcuts": [
+  {
+   "label": "User Guide",
+   "type": "Page",
+   "link_to": "br-guide"
+  },
+  {
+   "label": "Radar Overview",
+   "type": "Page",
+   "link_to": "business-radar-overview"
+  },
+  {
+   "label": "Alert Center",
+   "type": "Page",
+   "link_to": "business-radar-alerts"
+  },
+  {
+   "label": "Monitoring",
+   "type": "Page",
+   "link_to": "business-radar-monitoring"
+  },
+  {
+   "label": "Database",
+   "type": "Page",
+   "link_to": "business-radar-database"
+  },
+  {
+   "label": "Rules",
+   "type": "DocType",
+   "link_to": "Business Radar Monitoring Rule"
+  },
+  {
+   "label": "Settings",
+   "type": "DocType",
+   "link_to": "Business Radar Settings"
+  },
+  {
+   "label": "Tracked DocTypes",
+   "type": "DocType",
+   "link_to": "Business Radar Tracked DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Database Issues",
+   "type": "DocType",
+   "link_to": "Business Radar Database Issue",
+   "doc_view": "List"
+  },
+  {
+   "label": "Size History",
+   "type": "DocType",
+   "link_to": "Business Radar Size Snapshot",
+   "doc_view": "List"
+  }
+ ],
+ "roles": [
+  {
+   "role": "Business Radar Administrator"
+  },
+  {
+   "role": "Business Radar Executive"
+  },
+  {
+   "role": "Business Radar Manager"
+  },
+  {
+   "role": "Business Radar Analyst"
+  },
+  {
+   "role": "Business Radar Viewer"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "creation": "2026-12-10 11:00:00",
+ "modified": "2026-12-10 17:00:00",
+ "modified_by": "Administrator",
+ "owner": "Administrator"
+}

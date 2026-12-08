@@ -1,0 +1,32 @@
+{
+ "doctype": "Page",
+ "name": "br-guide",
+ "page_name": "br-guide",
+ "title": "User Guide",
+ "module": "Business Radar",
+ "standard": "Yes",
+ "creation": "2026-12-10 17:00:00",
+ "modified": "2026-12-10 17:00:00",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "roles": [
+  {
+   "role": "Business Radar Administrator"
+  },
+  {
+   "role": "Business Radar Executive"
+  },
+  {
+   "role": "Business Radar Manager"
+  },
+  {
+   "role": "Business Radar Analyst"
+  },
+  {
+   "role": "Business Radar Viewer"
+  },
+  {
+   "role": "System Manager"
+  }
+ ]
+}

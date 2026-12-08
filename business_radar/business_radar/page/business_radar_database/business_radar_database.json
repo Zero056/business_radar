@@ -1,0 +1,20 @@
+{
+ "doctype": "Page",
+ "name": "business-radar-database",
+ "page_name": "business-radar-database",
+ "title": "Database",
+ "module": "Business Radar",
+ "standard": "Yes",
+ "creation": "2026-12-10 11:30:00",
+ "modified": "2026-12-10 11:30:00",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "roles": [
+  {
+   "role": "Business Radar Administrator"
+  },
+  {
+   "role": "System Manager"
+  }
+ ]
+}
