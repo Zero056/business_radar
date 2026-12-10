@@ -28,26 +28,17 @@
 }
 
 @font-face { font-family: "Zero Cairo"; src: url("/assets/business_radar/fonts/Cairo.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
-/* ZERO look: navy ink, gold, electric blue, solid depth. No gradients or soft glows. */
-.br-guide-root { --z-ink: #172033; --z-night: #10203a; --z-gold: #ffb81c; --z-amber: #e8890c; --z-volt: #12aee0; --z-link: #0b6f99; --z-paper: #f4f6fa; --z-card: #ffffff; --z-line: #172033; --z-soft: #d9dee8; --z-muted: #566078; font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; }
-.br-guide-root :is(h1, h2, h3, h4, h5, button, input, select, textarea, summary) { font-family: inherit; letter-spacing: 0; text-transform: none; }
-[data-theme="dark"] .br-guide-root { --z-card: #1b2438; --z-line: #5b6784; --z-soft: #333e58; --z-ink: #f2f4f8; --z-paper: #151c2c; --z-muted: #a7b0c4; --z-link: #6fd0ef; }
-.br-guide-root .guide-hero { position: relative; background: var(--z-night); color: #fff; border: 2px solid var(--z-ink); border-radius: 12px; box-shadow: 0 6px 0 var(--z-gold), 0 8px 0 var(--z-ink); }
-.br-guide-root .guide-hero :is(h1, h2, h3) { color: #fff; font-weight: 800; }
-.br-guide-root .guide-hero :is(h1, h2, h3)::after { content: ""; display: block; width: 64px; height: 9px; margin-top: 6px; background: var(--z-volt); clip-path: polygon(0 55%, 34% 0, 40% 45%, 70% 5%, 74% 50%, 100% 30%, 72% 100%, 66% 55%, 38% 100%, 33% 50%); }
+.br-guide-root, .br-guide-root :not(i):not(code):not(pre):not(svg) { font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; letter-spacing: 0; }
+.br-guide-root { --z-card: var(--card-bg); --z-line: var(--border-color); --z-ink: var(--text-color); --z-muted: var(--text-muted); --z-soft: var(--fg-hover-color); --z-link: #0b6f99; }
+[data-theme="dark"] .br-guide-root { --z-link: #5cc8ee; }
+.br-guide-root :is(.guide-hero, .guide-side, .guide-main) { background: var(--z-card); color: var(--z-ink); border: 1px solid var(--z-line); border-radius: 10px; box-shadow: none; }
+.br-guide-root .guide-hero { padding: 20px 24px; border-top: 3px solid #ffb81c; }
+.br-guide-root .guide-hero h2 { color: var(--z-ink); font-size: 24px; }
+.br-guide-root .guide-hero p { color: var(--z-muted); opacity: 1; }
 .br-guide-root .guide-kicker { display: none; }
-.br-guide-root :is(.guide-side, .guide-main) { background: var(--z-card); border: 2px solid var(--z-line); border-radius: 10px; box-shadow: none; }
-.br-guide-root .guide-item { border: 2px solid transparent; border-radius: 8px; }
-.br-guide-root .guide-item.is-active { background: #ffb81c; color: #172033; border-color: #172033; box-shadow: 0 3px 0 #172033; }
-.br-guide-root .guide-item.is-active span { color: #172033; }
-.br-guide-root .guide-body th { background: var(--z-paper); }
-.br-guide-root .guide-pager .btn-primary { background: var(--z-gold); color: #172033; border: 2px solid #172033; border-radius: 8px; box-shadow: 0 3px 0 #172033; font-weight: 700; transition: transform .08s, box-shadow .08s; }
-.br-guide-root .guide-pager .btn-primary:hover { background: #ffc94d; color: #172033; }
-.br-guide-root .guide-pager .btn-primary:active { transform: translateY(3px); box-shadow: 0 0 0 #172033; }
-.br-guide-root .guide-pager .btn-primary:disabled { opacity: .55; }
-.br-guide-root .guide-pager .btn-default { background: var(--z-card); color: var(--z-ink); border: 2px solid var(--z-line); border-radius: 8px; box-shadow: none; font-weight: 600; }
-.br-guide-root .guide-pager .btn-default:hover { background: var(--z-paper); color: var(--z-ink); }
-.br-guide-root :not(i):not(code):not(pre):not(svg) { font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; }
-
-/* Brand signature: ZeroZoom by HazemSharaf. */
-.br-guide-root .guide-hero::before { content: ""; content: "" / "ZeroZoom by HazemSharaf"; display: block; width: 296px; max-width: 100%; height: 42px; background: url("/assets/business_radar/images/brand-light.png?v=3") left center / contain no-repeat; margin-bottom: 10px; }
+.br-guide-root .guide-item { border: 0; border-inline-start: 3px solid transparent; border-radius: 8px; box-shadow: none; }
+.br-guide-root .guide-item.is-active { background: var(--z-soft); border-inline-start-color: #ffb81c; color: var(--z-ink); }
+.br-guide-root .guide-pager .btn-primary { background: #ffb81c; color: #172033; border: 1px solid #e9a400; border-radius: 8px; box-shadow: none; font-weight: 700; }
+.br-guide-root .guide-pager .btn-primary:hover { background: #ffc543; color: #172033; }
+.br-guide-root .guide-hero::before { content: ""; content: "" / "ZeroZoom by HazemSharaf"; display: block; width: 240px; max-width: 100%; height: 34px; background: url("/assets/business_radar/images/brand-dark.png?v=3") left center / contain no-repeat; margin-bottom: 10px; }
+[data-theme="dark"] .br-guide-root .guide-hero::before { background-image: url("/assets/business_radar/images/brand-light.png?v=3"); }
