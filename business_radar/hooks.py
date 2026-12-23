@@ -8,8 +8,8 @@ app_license = "MIT"
 required_apps = ["frappe", "erpnext"]
 
 # Bundles get a new file name on every change, so browsers never run a stale copy.
-app_include_js = ["business_radar.bundle.js"]
-app_include_css = ["business_radar.bundle.css"]
+app_include_js = ["business_radar.bundle.js", "/assets/business_radar/js/logo_home.js?v=1"]
+app_include_css = ["business_radar.bundle.css", "/api/method/business_radar.brand.css"]
 
 # Record-level visibility. These only ever narrow what role permissions allow.
 permission_query_conditions = {
@@ -50,3 +50,6 @@ before_request = ["business_radar.database.recorder.start"]
 after_request = ["business_radar.database.recorder.finish"]
 before_job = ["business_radar.database.recorder.start"]
 after_job = ["business_radar.database.recorder.finish"]
+
+# Logo chosen in Business Radar Settings.
+doc_events = {"Business Radar Settings": {"validate": "business_radar.brand.check_logo_files"}}

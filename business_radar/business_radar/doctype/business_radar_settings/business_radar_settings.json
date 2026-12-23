@@ -17,7 +17,11 @@
   "slow_query_ms",
   "database_column",
   "large_table_mb",
-  "growth_alert_percent"
+  "growth_alert_percent",
+  "logo_section",
+  "brand_logo_light",
+  "brand_logo_dark",
+  "brand_logo_hidden"
  ],
  "fields": [
   {
@@ -108,11 +112,34 @@
    "fieldtype": "Int",
    "label": "Growth alert over 7 days (%)",
    "default": "20"
+  },
+  {
+   "fieldname": "logo_section",
+   "fieldtype": "Section Break",
+   "label": "Logo",
+   "description": "Upload your own logo, or hide it. Upload files as public (untick Private)."
+  },
+  {
+   "fieldname": "brand_logo_light",
+   "fieldtype": "Attach Image",
+   "label": "Logo for light backgrounds"
+  },
+  {
+   "fieldname": "brand_logo_dark",
+   "fieldtype": "Attach Image",
+   "label": "Logo for dark backgrounds",
+   "description": "Leave one empty to use the other in both places."
+  },
+  {
+   "fieldname": "brand_logo_hidden",
+   "fieldtype": "Check",
+   "label": "Hide the logo",
+   "default": "0"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-10 11:30:00",
+ "modified": "2026-12-10 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Business Radar",
  "name": "Business Radar Settings",
